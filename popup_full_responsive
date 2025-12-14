@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consultation Popup</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  background:#111;
+  font-family:'Segoe UI', sans-serif;
+  overflow:hidden; /* prevent background scroll */
+}
+
+/* Overlay */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  padding:10px;
+}
+
+/* Modal Box */
+.popup-box{
+  width:100%;
+  max-width:1100px;
+  background:#1b1e22;
+  border-radius:14px;
+  display:flex;
+  overflow:hidden;
+  max-height:95vh;
+}
+
+/* Left Image */
+.popup-left{
+  width:45%;
+  background:url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4') center/cover no-repeat;
+  min-height:100%;
+}
+
+/* Right Content */
+.popup-right{
+  width:55%;
+  padding:40px;
+  color:#fff;
+  position:relative;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Close Button */
+.close-btn{
+  position:absolute;
+  top:16px;
+  right:16px;
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid #444;
+  background:transparent;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* Headings */
+.popup-right h1{
+  font-weight:700;
+  font-size:28px;
+  line-height:1.25;
+  margin-bottom:12px;
+}
+
+.popup-right p{
+  color:#b5b5b5;
+  font-size:15px;
+  margin-bottom:24px;
+}
+
+/* Form Fields */
+.form-group{
+  position:relative;
+  margin-bottom:22px;
+}
+
+.form-group input,
+.form-group textarea{
+  width:100%;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid #444;
+  color:#fff;
+  padding:8px 0;
+  outline:none;
+  font-size:14px;
+}
+
+.form-group textarea{resize:none}
+
+.form-group label{
+  position:absolute;
+  top:-13px;
+  font-size:12px;
+  color:#888;
+}
+
+.required{color:#ff3b30}
+
+/* Submit Button */
+.submit-btn{
+  background:#b6e300;
+  color:#000;
+  border:none;
+  width:100%;
+  padding:12px;
+  font-weight:700;
+  border-radius:6px;
+  margin-bottom:12px;
+  transition:0.3s;
+}
+.submit-btn:hover{
+  background:#c9f000;
+}
+
+/* ====== BELOW 991PX ====== */
+@media (max-width:991px){
+  .popup-box{
+    flex-direction:column;
+    max-height:96vh;
+  }
+  .popup-left{
+    width:100%;
+    height:180px;
+  }
+  .popup-right{
+    width:100%;
+    padding:28px 26px 36px;
+  }
+  .popup-right h1{
+    font-size:22px;
+  }
+  .popup-right p{
+    font-size:13px;
+    margin-bottom:18px;
+  }
+  .form-group{
+    margin-bottom:18px;
+  }
+  .form-group input,
+  .form-group textarea{
+    font-size:13px;
+    padding:7px 0;
+  }
+  .form-group label{
+    font-size:11px;
+  }
+  .submit-btn{
+    font-size:13px;
+    padding:11px;
+  }
+}
+
+/* ====== BELOW 757PX ====== */
+@media (max-width:757px){
+  .popup-left{
+    height:140px; /* smaller image */
+  }
+  .popup-right{
+    padding:20px 18px 40px; /* compact padding, bottom safe */
+  }
+  .popup-right h1{
+    font-size:18px;
+    line-height:1.2;
+  }
+  .popup-right p{
+    font-size:12px;
+    margin-bottom:14px;
+  }
+  .form-group{
+    margin-bottom:14px;
+  }
+  .form-group input,
+  .form-group textarea{
+    font-size:12px;
+    padding:6px 0;
+  }
+  .form-group label{
+    font-size:10px;
+  }
+  .submit-btn{
+    font-size:12px;
+    padding:10px;
+  }
+  .close-btn{
+    width:28px;
+    height:28px;
+    font-size:16px;
+  }
+}
+
+/* ====== BELOW 575PX ====== */
+@media (max-width:575px){
+  .popup-left{
+    height:120px;
+  }
+  .popup-right{
+    padding:16px 14px 40px;
+  }
+  .popup-right h1{
+    font-size:16px;
+  }
+  .popup-right p{
+    font-size:11px;
+  }
+  .form-group input,
+  .form-group textarea{
+    font-size:12px;
+  }
+  .submit-btn{
+    font-size:12px;
+    padding:10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Trigger Button -->
+<div class="text-center mt-5">
+  <button class="btn btn-success px-4 py-2" onclick="openModal()">
+    Open Consultation Popup
+  </button>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="consultModal">
+  <div class="popup-box">
+
+    <div class="popup-left"></div>
+
+    <div class="popup-right">
+      <button class="close-btn" onclick="closeModal()">×</button>
+
+      <h1>Schedule a Free<br>30-min Consultation</h1>
+      <p>Discover which design improvements could turn more visitors into customers in only 30 minutes.</p>
+
+      <form>
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Full Name <span class="required">*</span></label>
+              <input type="text" required>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Email Address <span class="required">*</span></label>
+              <input type="email" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Phone Number <span class="required">*</span></label>
+              <input type="tel" required>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="form-group">
+              <label>Your Website URL <span class="required">*</span></label>
+              <input type="url" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Tell us more about your requirements <span class="required">*</span></label>
+          <textarea rows="3"></textarea>
+        </div>
+
+        <button class="submit-btn">BOOK MY FREE CONSULT</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function openModal(){
+  document.getElementById('consultModal').style.display='flex';
+}
+function closeModal(){
+  document.getElementById('consultModal').style.display='none';
+}
+</script>
+
+</body>
+</html>
